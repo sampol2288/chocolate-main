@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 10 25% 6%;
+  --foreground: 35 40% 93%;
+  --card: 10 20% 9%;
+  --card-foreground: 35 40% 93%;
+  --popover: 10 20% 9%;
+  --popover-foreground: 35 40% 93%;
+  --primary: 46 60% 52%;
+  --primary-foreground: 10 25% 6%;
+  --secondary: 350 52% 18%;
+  --secondary-foreground: 35 40% 93%;
+  --muted: 10 15% 15%;
+  --muted-foreground: 30 15% 65%;
+  --accent: 10 20% 12%;
+  --accent-foreground: 35 40% 93%;
+  --destructive: 0 84% 40%;
+  --destructive-foreground: 35 40% 93%;
+  --border: 46 60% 52% / 0.15;
+  --input: 46 60% 52% / 0.2;
+  --ring: 46 60% 52%;
+  --radius: 0rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: #0F0B0A;
+  color: #F5EFE6;
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0F0B0A; }
+::-webkit-scrollbar-thumb { background: #D4AF37; }
+::-webkit-scrollbar-thumb:hover { background: #F3D060; }
+
+/* Selection */
+::selection { background: rgba(212, 175, 55, 0.3); color: #F5EFE6; }
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+@layer base {
+  [data-debug-wrapper="true"] { display: contents !important; }
+  [data-debug-wrapper="true"] > * {
+    margin-left: inherit; margin-right: inherit; margin-top: inherit; margin-bottom: inherit;
+    padding-left: inherit; padding-right: inherit; padding-top: inherit; padding-bottom: inherit;
+    column-gap: inherit; row-gap: inherit; gap: inherit;
+    border-left-width: inherit; border-right-width: inherit; border-top-width: inherit; border-bottom-width: inherit;
+    border-left-style: inherit; border-right-style: inherit; border-top-style: inherit; border-bottom-style: inherit;
+    border-left-color: inherit; border-right-color: inherit; border-top-color: inherit; border-bottom-color: inherit;
+  }
+}
